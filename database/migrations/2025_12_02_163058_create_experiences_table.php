@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('experiences', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('profile_id')->constrained()->cascadeOnDelete();
+            $table->string('start_end');
+            $table->string('position');
+            $table->string('company');
+            $table->string('description')->nullable();
             $table->timestamps();
         });
     }

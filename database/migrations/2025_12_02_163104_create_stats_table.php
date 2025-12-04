@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('stats', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('profile_id')->constrained()->cascadeOnDelete();
+            $table->string('label');
+            $table->integer('value');
             $table->timestamps();
         });
     }

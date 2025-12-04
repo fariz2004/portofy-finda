@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('portfolio_items', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('profile_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->string('image');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

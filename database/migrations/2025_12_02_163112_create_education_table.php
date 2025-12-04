@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('education', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('profile_id')->constrained()->cascadeOnDelete();
+            $table->string('start_end');
+            $table->string('degree');
+            $table->string('field_of_study');
+            $table->string('institution');
+            $table->string('description')->nullable();
             $table->timestamps();
         });
     }

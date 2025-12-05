@@ -25,4 +25,5 @@ class BlogComment extends Model
     {
         return $this->belongsTo(BlogPost::class);
     }
+    
 }
